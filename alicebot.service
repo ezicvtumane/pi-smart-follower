@@ -1,3 +1,14 @@
-sudo systemctl daemon-reload
-sudo systemctl enable alicebot.service
-sudo systemctl start alicebot.service
+[Unit]
+Description=Автономный мобильный робот с компьютерным зрением
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/pi-smart-follower
+ExecStart=/usr/bin/python3 /home/pi/pi-smart-follower/main.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
