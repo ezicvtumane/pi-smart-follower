@@ -46,7 +46,7 @@ def autonomous_loop():
         corners, ids, rejected = detector.detectMarkers(gray)
 
         if ids is not None and AUTO_MODE:
-            # Рисуем зеленую рамку вокруг метки для красоты в FPV
+            # Отмечаем обнаруженные метки на изображении
             cv2.aruco.drawDetectedMarkers(frame, corners, ids)
 
             c = corners[0][0]
@@ -127,14 +127,13 @@ def command():
     return "OK"
 
 
-# HTML интерфейс. используем ontouchstart вместо onclick, 
-# чтобы на смартфонах не было задержки (пинга) при нажатии.
+# Веб-интерфейс. События касания позволяют управлять роботом с сенсорного экрана.
 HTML_TEMPLATE = """
 <!DOCTYPE html>
 <html>
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-    <title>Alice's Bot Control</title>
+    <title>Управление мобильным роботом</title>
     <style>
         body { background-color: #222; color: white; text-align: center; font-family: sans-serif; touch-action: manipulation; }
         img { width: 100%; max-width: 640px; border: 2px solid #555; margin-bottom: 15px;}
@@ -144,7 +143,7 @@ HTML_TEMPLATE = """
     </style>
 </head>
 <body>
-    <h2>Alice's Bot - FPV Control</h2>
+    <h2>Пульт управления роботом</h2>
     <img src="/video_feed" />
     <br>
     <button class="btn btn-wide" onclick="sendCommand('switch_mode')">РУЧНОЙ / АВТО</button>
