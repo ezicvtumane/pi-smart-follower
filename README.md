@@ -68,13 +68,13 @@
 
 ## Установка и запуск
 
-Требуется Raspberry Pi OS с настроенной камерой и установленным Python 3. Библиотека Picamera2 устанавливается из системных пакетов Raspberry Pi OS, а остальные зависимости перечислены в `requirements.txt`.
+Требуется Raspberry Pi OS с настроенной камерой и установленным Python 3. Библиотека Picamera2 устанавливается из системных пакетов Raspberry Pi OS. Остальные зависимости перечислены в `requirements.txt`; для поиска ArUco-меток используется сборка OpenCV с дополнительным модулем ArUco.
 
 Установите системные пакеты и зависимости:
 
 ```bash
 sudo apt update
-sudo apt install -y python3-picamera2 python3-gpiozero python3-flask python3-opencv
+sudo apt install -y python3-picamera2
 git clone https://github.com/ezicvtumane/pi-smart-follower.git
 cd pi-smart-follower
 ```
