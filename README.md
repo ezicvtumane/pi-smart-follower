@@ -68,14 +68,23 @@
 
 ## Установка и запуск
 
-Требуется Raspberry Pi OS с настроенной камерой и установленным Python 3.
+Требуется Raspberry Pi OS с настроенной камерой и установленным Python 3. Библиотека Picamera2 устанавливается из системных пакетов Raspberry Pi OS, а остальные зависимости перечислены в `requirements.txt`.
 
-Установите зависимости:
+Установите системные пакеты и зависимости:
 
 ```bash
+sudo apt update
+sudo apt install -y python3-picamera2 python3-gpiozero python3-flask python3-opencv
 git clone https://github.com/ezicvtumane/pi-smart-follower.git
 cd pi-smart-follower
-python3 -m pip install -r requirements.txt
+```
+
+Если используете виртуальное окружение, создайте его с доступом к системным пакетам, чтобы в нём была доступна Picamera2:
+
+```bash
+python3 -m venv --system-site-packages .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
 Запустите программу:
@@ -88,15 +97,14 @@ python3 main.py
 
 ## Автозапуск
 
-В репозитории находится файл службы `alicebot.service`. Для настройки автозапуска скопируйте его в каталог systemd и включите службу:
+Файл `alicebot.service` содержит шаблон службы systemd. В нём по умолчанию указаны пользователь `pi` и каталог `/home/pi/pi-smart-follower`. Если проект установлен в другом месте или используется другое имя пользователя, измените значения `User`, `WorkingDirectory` и `ExecStart` перед установкой.
 
 ```bash
 sudo cp alicebot.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now alicebot.service
+sudo systemctl status alicebot.service
 ```
-
-Перед включением службы проверьте рабочий каталог и путь к Python в файле `alicebot.service`: они должны соответствовать расположению проекта на конкретной Raspberry Pi.
 
 ## Материалы проекта
 
